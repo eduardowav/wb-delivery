@@ -93,4 +93,4 @@ Também foi consultado o `docs/NEW_ARCHITECTURE.md` da tentativa anterior (FastA
 
 ## Alerta registrado no kickoff
 
-O token do bot do Telegram está em texto puro no docx legado. **Ação para o Eduardo:** revogar no @BotFather (`/revoke`) e gerar um novo, que fica só em variável de ambiente.
+O token do bot de teste (@wbdeliverytest_bot) estava em texto puro no docx legado. **Resolvido:** o Eduardo revogou no @BotFather em 2026-12-02; o token novo fica só em variável de ambiente.

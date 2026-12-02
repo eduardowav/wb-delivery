@@ -82,4 +82,4 @@ Nova OP antecipada: produto manufaturado, quantidade, responsável, **simulaçã
 - **Logs:** `log_sistema`, `log_pedidos`, `log_entregas`, `log_clientes`, `historico_estados`, com filtros.
 
 ## Formulário público de cadastro (`/cadastro`)
-Campos: nome, e-mail, telefone (chave única). Ao enviar (T01): QR code e link do bot com a instrução **"Acesse @WBDeliveryBot com o MESMO número que você informou"**. Se o telefone já existir (T09): mensagem genérica, sem revelar dados. Link para a política de privacidade.
+Campos: nome, e-mail, telefone (chave única). Ao enviar (T01): QR code e link do bot com a instrução **"Acesse @{bot} com o MESMO número que você informou"** (o `@{bot}` vem da configuração do ambiente)**. Se o telefone já existir (T09): mensagem genérica, sem revelar dados. Link para a política de privacidade.

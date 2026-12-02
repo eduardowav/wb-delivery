@@ -1,4 +1,7 @@
-# Bot do Telegram (@WBDeliveryBot)
+# Bot do Telegram
+
+> Teste: **@wbdeliverytest_bot**. Produção: bot a criar no lançamento (nome a definir; a doc original usava "@WBDeliveryBot").
+
 
 O Telegram é a **única tecnologia mantida** do projeto original. O bot é uma "porta de entrada" (como a API web): ele traduz mensagens em casos de uso e nunca contém regra de negócio.
 

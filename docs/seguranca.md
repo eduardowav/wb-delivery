@@ -1,7 +1,7 @@
 # Segurança e LGPD
 
 ## Pendência urgente
-- [ ] **Revogar o token atual do bot** no @BotFather (`/revoke`): ele está em texto puro em `docs/referencias/legado/integracao-inicial-bot-telegram-CONTEM-TOKEN.docx`. Gerar outro e guardar só em variável de ambiente.
+- [x] **Token do @wbdeliverytest_bot revogado** no @BotFather em 2026-12-02 (o antigo estava em texto puro no docx legado e agora não vale mais). O novo fica só em variável de ambiente.
 - [ ] Desativar o Web App antigo do Apps Script (URL também está no docx) e remover o webhook antigo (`deleteWebhook`) antes de apontar o novo.
 
 ## Checklist técnico

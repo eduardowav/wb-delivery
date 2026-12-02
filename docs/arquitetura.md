@@ -113,6 +113,8 @@ JWT do Supabase validado na API (JWKS); escopo `web_panel` só para Master/Gesto
 
 | Ambiente | Banco | API | Frontend | Bot |
 |---|---|---|---|---|
-| local | Supabase CLI (Docker) | `uvicorn --reload` | `vite` | bot de **teste** em long polling |
-| teste | projeto Supabase `wb-teste` | Render (serviço de teste) | Pages preview | bot de teste via webhook |
-| produção | projeto Supabase `wb-prod` | Render Starter | Pages produção | @WBDeliveryBot via webhook |
+| local | Supabase CLI (Docker) | `uvicorn --reload` | `vite` | **@wbdeliverytest_bot** em long polling |
+| teste | projeto Supabase `wb-teste` | Render (serviço de teste) | Pages preview | **@wbdeliverytest_bot** via webhook |
+| produção | projeto Supabase `wb-prod` | Render Starter | Pages produção | bot de produção (a criar no lançamento) via webhook |
+
+> Um bot só aceita **um modo por vez**: com webhook ativo, o long polling (`getUpdates`) falha. Para rodar local com o @wbdeliverytest_bot enquanto o ambiente de teste estiver no ar, o `just dev` chama `deleteWebhook` e o `wb set-webhook` restaura o webhook depois. Se isso atrapalhar, crie um segundo bot só para a máquina local.

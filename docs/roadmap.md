@@ -6,7 +6,8 @@ Tarefas pequenas (1–2h). Toda tela segue: `/impeccable shape` → `craft` → 
 - [x] Ler e consolidar a doc v1.1 + Mapa v1.2 + hodômetro
 - [x] Briefing, decisões de consolidação, domínio, fluxos, arquitetura, ADRs 0001–0005
 - [x] CLAUDE.md, README, PRODUCT.md, DESIGN.md, agentes, skills e hooks do Claude
-- [ ] Revogar o token antigo do bot no @BotFather e desativar o Web App do Apps Script
+- [x] Revogar o token do @wbdeliverytest_bot no @BotFather (feito pelo Eduardo em 2026-12-02)
+- [ ] Desativar o Web App antigo do Apps Script
 - [x] Commit `chore: recomeço com documentação` e repositório público no GitHub
 
 ## Fase 1 — Fundação + fluxo mínimo de venda (painel)
@@ -103,4 +104,4 @@ Ver [pos-mvp.md](pos-mvp.md).
 - Termos da Geoapify sobre armazenamento (ADR 0004).
 - `pre-commit install` falhou: o Controle de Aplicativos do Windows bloqueou o `pre-commit.exe`. Alternativas: `uv tool install pre-commit` (dá o mesmo bloqueio?), liberar o executável, ou depender do gitleaks no CI. O `gitleaks` (winget) funciona: o histórico git e os arquivos atuais foram escaneados sem vazamentos em 2026-12-02.
 - Logo da marca WB Delivery: não existe ainda (DESIGN.md usa um wordmark provisório).
-- Definir o domínio (`wbdelivery.com.br`?) e o nome final do bot (@WBDeliveryBot está em uso pelo protótipo).
+- Definir o domínio (`wbdelivery.com.br`?) e criar o bot de produção (o @wbdeliverytest_bot é o de teste).
