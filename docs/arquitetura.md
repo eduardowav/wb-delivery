@@ -90,7 +90,7 @@ api / bot  →  application  →  domain  ←  infrastructure
 - `application` orquestra: abre a **Unit of Work** (transação), carrega agregados pelos *ports* (interfaces), chama o domínio, salva, grava eventos na outbox e faz commit.
 - `infrastructure` implementa os ports (SQL com SQLAlchemy Core + asyncpg; Geoapify; Telegram; Storage).
 - Um contexto chama outro **só pela `application`** do outro (ex.: `orders` → `finance.open_receivable`), recebendo a mesma Unit of Work quando a RN exige atomicidade.
-- O revisor de arquitetura (`.claude/agents/revisor-arquitetura.md`) e um teste com `import-linter` garantem isso no CI.
+- O revisor de arquitetura (`.claude/agents/revisor-arquitetura.md`) e o teste `backend/tests/architecture/test_dependency_rule.py` (análise de imports por AST) garantem isso no CI.
 
 ## Fluxo principal (pedido pelo bot)
 

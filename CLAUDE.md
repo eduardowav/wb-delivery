@@ -6,10 +6,10 @@ Sistema de gestão de delivery (salgados + revenda, Belém/PA). Clientes, vended
 - No começo: `/retomar-projeto`. No fim: `/retomar-projeto fim` (atualiza `docs/devlog.md`, `docs/roadmap.md` e o Notion).
 
 ## Stack
-Python 3.12 · FastAPI · aiogram 3 · SQLAlchemy 2 Core + asyncpg · Postgres no Supabase (RLS, Realtime, Storage, Auth, pg_cron) · React + Vite + TS + Tailwind · Render (API + bot + worker) · Cloudflare Pages (frontend). Gerência: `uv`, `ruff`, `mypy`, `pytest`, `import-linter`, `just`.
+Python 3.12 · FastAPI · aiogram 3 · SQLAlchemy 2 Core + asyncpg · Postgres no Supabase (RLS, Realtime, Storage, Auth, pg_cron) · React + Vite + TS + Tailwind · Render (API + bot + worker) · Cloudflare Pages (frontend). Gerência: `uv`, `ruff`, `ty`, `pytest`, `just`. **No Windows do Eduardo, o Smart App Control bloqueia `.exe` lançadores e binários sem reputação: rode ferramentas Python como `uv run python -m pytest` (nunca `uv run pytest`).**
 
 ## Comandos (a partir da Fase 1)
-`just dev` · `just test` · `just lint` · `just fmt` · `just check` (lint + tipos + testes, igual ao CI) · `just migrate` · `just types` (tipos TS do Supabase) · `just seed`. Bot local em polling com o **bot de teste**, nunca o de produção.
+`just dev` · `just api` · `just test` · `just lint` · `just fmt` · `just check` (lint + tipos + testes + build, igual ao CI). Com o banco: `just migrate` · `just types` · `just seed`. Bot local em polling com o **bot de teste**, nunca o de produção.
 
 ## Arquitetura (nível 3 — Clean + DDD, monólito modular)
 Contextos em `backend/src/wb/contexts/`: access, customers, catalog, inventory, production, orders, delivery, finance, fleet, settings. Cada um com `domain/ application/ infrastructure/ api/`.

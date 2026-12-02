@@ -12,13 +12,13 @@ Tarefas pequenas (1–2h). Toda tela segue: `/impeccable shape` → `craft` → 
 
 ## Fase 1 — Fundação + fluxo mínimo de venda (painel)
 ### Scaffold
-- [ ] Instalar `just` (`winget install Casey.Just`) e criar o `justfile` (`dev`, `test`, `lint`, `fmt`, `check`, `migrate`, `types`, `seed`)
-- [ ] `backend/` com `uv init`, FastAPI, pydantic-settings, SQLAlchemy Core + asyncpg, aiogram, pytest, ruff, mypy, import-linter
-- [ ] `frontend/` com Vite React TS + Tailwind + React Router + TanStack Query + supabase-js + motion
-- [ ] Tokens de design em `frontend/src/design/` ligados ao Tailwind (de acordo com o DESIGN.md)
-- [ ] Supabase CLI local (`supabase init`, `supabase start`); `.env.example` comentado
-- [ ] `GET /health` + página inicial do painel chamando o health (esqueleto que anda)
-- [ ] CI GitHub Actions (`just check`) + Dependabot + ativar ruff no pre-commit
+- [x] Instalar `just` e criar o `justfile` (`dev`, `api`, `test`, `lint`, `fmt`, `check`); `migrate`, `types` e `seed` entram com o banco
+- [x] `backend/` com `uv`: FastAPI, pydantic-settings, SQLAlchemy Core + asyncpg, aiogram, pytest, ruff, **ty** (no lugar do mypy) e teste AST da regra de dependência (no lugar do import-linter)
+- [x] `frontend/` com Vite 8 + React 19 + TS + Tailwind 4 + React Router + TanStack Query + supabase-js + motion; Vitest + Prettier
+- [x] Tokens de design em `frontend/src/design/tokens.css` ligados ao Tailwind (`@theme`), claro/escuro e reduced-motion; formatadores BR (`lib/format.ts`) com testes
+- [ ] Banco de desenvolvimento (Supabase CLI local está bloqueado: sem Docker e CLI barrado pelo Smart App Control — ver pendências); `backend/.env.example` comentado ✅
+- [x] `GET /health` + página inicial do painel chamando o health (esqueleto que anda, conferido no navegador)
+- [x] CI GitHub Actions (gitleaks + backend + frontend) + Dependabot (uv, npm, actions)
 ### Núcleo
 - [ ] `shared_kernel`: Money, Quantity, UnitCost, Phone, Email, Cpf, Cnpj, TaxId, Plate, Address, GeoPoint (Haversine) — com testes
 - [ ] `StateMachine` genérica + porta `StateHistory` (RN-HE04…08) — com testes
@@ -102,6 +102,8 @@ Ver [pos-mvp.md](pos-mvp.md).
 ## Pendências e bloqueios
 - **Token do bot exposto** no docx legado: revogar antes de qualquer deploy.
 - Termos da Geoapify sobre armazenamento (ADR 0004).
+- **Smart App Control do Windows** bloqueia binários sem reputação: `pre-commit.exe`, launchers `.exe` do venv (`pytest.exe`, `mypy.exe`), mypy compilado, grimp (import-linter), oxlint nativo e o CLI do Supabase. Contornos aplicados: ferramentas como `python -m ...`, `ty` no lugar do mypy, teste AST no lugar do import-linter, lint do front = `tsc` + Prettier. **ESLint** fica para quando o typescript-eslint suportar TypeScript 7.
+- **Banco local:** sem Docker e com o CLI do Supabase bloqueado, não há Supabase local. Decidir: projeto Supabase `wb-teste` na nuvem (migrations pelo MCP) e/ou PostgreSQL instalado no Windows para os testes de integração.
 - `pre-commit install` falhou: o Controle de Aplicativos do Windows bloqueou o `pre-commit.exe`. Alternativas: `uv tool install pre-commit` (dá o mesmo bloqueio?), liberar o executável, ou depender do gitleaks no CI. O `gitleaks` (winget) funciona: o histórico git e os arquivos atuais foram escaneados sem vazamentos em 2026-12-02.
 - Logo da marca WB Delivery: não existe ainda (DESIGN.md usa um wordmark provisório).
 - Definir o domínio (`wbdelivery.com.br`?) e criar o bot de produção (o @wbdeliverytest_bot é o de teste).

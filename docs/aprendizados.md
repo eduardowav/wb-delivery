@@ -6,7 +6,7 @@ Foco escolhido no kickoff: **Clean Architecture + DDD**, **bots e máquinas de e
 
 | Conceito | Onde aparece | Material |
 |---|---|---|
-| Regra de dependência (domínio no centro) | `contexts/*/domain` sem framework; `import-linter` no CI | [Arquitetura hexagonal — AWS (pt-BR)](https://docs.aws.amazon.com/pt_br/prescriptive-guidance/latest/hexagonal-architectures/overview.html) · [Padrões de design em Python para Arquitetura Limpa (pt)](https://glukhov.org/pt/app-architecture/code-architecture/python-design-patterns-for-clean-architecture/) |
+| Regra de dependência (domínio no centro) | `contexts/*/domain` sem framework; teste AST da regra de dependência no CI | [Arquitetura hexagonal — AWS (pt-BR)](https://docs.aws.amazon.com/pt_br/prescriptive-guidance/latest/hexagonal-architectures/overview.html) · [Padrões de design em Python para Arquitetura Limpa (pt)](https://glukhov.org/pt/app-architecture/code-architecture/python-design-patterns-for-clean-architecture/) |
 | Repository + Unit of Work | `platform/db`, repositórios por contexto, transação por caso de uso | *Architecture Patterns with Python* (livro grátis online, caps. 2 e 6): cosmicpython.com |
 | Bounded contexts e linguagem ubíqua | [mapa-de-contextos.md](dominio/mapa-de-contextos.md), [glossario.md](dominio/glossario.md) | [Python com Hexagonal + DDD (DEV, en)](https://dev.to/hieutran25/building-maintainable-python-applications-with-hexagonal-architecture-and-domain-driven-design-chp) |
 | Agregados e invariantes | `Order` (RN09/RN10), `StockLot` (PEPS), `Delivery` (CSP) — [modelo.md](dominio/modelo.md) | cosmicpython.com cap. 7 (Aggregates) |

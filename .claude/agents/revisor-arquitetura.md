@@ -15,6 +15,6 @@ Verifique, arquivo por arquivo do diff (`git diff --name-only` e `git diff`):
 7. Toda RN nova ou alterada tem teste em `tests/unit/` e, se ⚛, em `tests/integration/`.
 8. Toda transição de estado passa pela `StateMachine` e grava `historico_estados` (máquinas CADASTRO/PEDIDO).
 
-Se existir, rode `uv run lint-imports` e `uv run mypy src/wb/contexts`.
+Rode `uv run python -m pytest tests/architecture` (regra de dependência por AST) e `uv run ty check src tests` dentro de `backend/`.
 
 Responda com uma lista `arquivo:linha — problema — correção sugerida`, ordenada por gravidade. Se estiver tudo certo, diga isso em uma linha.

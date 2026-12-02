@@ -18,7 +18,7 @@ O WB Delivery tem 26 tabelas de negócio, 8 perfis com permissões por tabela e 
 - ➕ Cada RN tem dono claro e teste unitário puro; trocar Supabase, Geoapify ou o gateway mexe só em `infrastructure`.
 - ➕ O bot e o painel não podem divergir: os dois chamam a mesma `application`.
 - ➖ Mais arquivos e cerimônia (ports, DTOs, mapeamento manual de linhas para entidades).
-- ➖ Chamadas entre contextos dentro da mesma Unit of Work precisam de disciplina; o `import-linter` no CI e o agente `revisor-arquitetura` vigiam isso.
+- ➖ Chamadas entre contextos dentro da mesma Unit of Work precisam de disciplina; o teste AST da regra de dependência no CI e o agente `revisor-arquitetura` vigiam isso.
 
 ## Gatilho para rever
 Se um contexto precisar escalar ou ser implantado separadamente (ex.: rastreio GPS com milhares de pontos por minuto), extraí-lo como serviço. Os eventos da outbox já são o contrato.

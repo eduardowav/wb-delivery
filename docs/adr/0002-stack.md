@@ -20,7 +20,7 @@ O sistema original usava Google Sheets como banco e Apps Script como backend e h
 | Tempo real | **Supabase Realtime** | substitui o polling `setInterval` da doc |
 | Arquivos | **Supabase Storage** (bucket privado) | comprovantes RN23, QR PIX |
 | Deploy | **Render** (API + bot + worker) · **Cloudflare Pages** (frontend) | padrão do Eduardo; Render Starter evita o "sono" de 15 min do plano grátis, que atrasaria o webhook |
-| Qualidade | `uv`, `ruff`, `mypy` (estrito no domínio), `pytest`, `import-linter`, GitHub Actions, pre-commit + gitleaks, Dependabot | rigor "testes nas regras + CI" |
+| Qualidade | `uv`, `ruff`, `ty` (tipos), `pytest`, teste AST da regra de dependência, Vitest, Prettier, GitHub Actions, gitleaks, Dependabot | rigor "testes nas regras + CI". `ty` e o teste AST substituíram mypy e import-linter porque o Smart App Control da máquina de dev bloqueia os binários deles (2026-12-02) |
 | Telegram | **mantido**: Bot API, botões inline, contato nativo, Mini App | requisito |
 
 ## Alternativas
