@@ -24,7 +24,7 @@ Todos foram abertos e lidos (não foram julgados pelo nome). Estão em `docs/ref
 | `hodometro/planilha-v6-*-dados-gps-reais.xlsx` | Projeto Hodometro GPS v6-1/2/3.xlsx | Versão final do modelo (Viagens, Veiculos, Tracker, EstadoAtual, Config), com cerca de 1.000 pontos GPS **reais** (placas e trajetos em Belém/PA). Dado pessoal, fora do git. |
 | `der-v1.1.png` | página 53 do PDF v1.1 | Diagrama entidade-relacionamento original. |
 
-Também foi consultado no histórico git (commit `c6b7b60` e seguintes) o `docs/NEW_ARCHITECTURE.md` da tentativa anterior, que já usava FastAPI + React + Supabase. Esse código foi apagado neste recomeço e o histórico foi mantido.
+Também foi consultado o `docs/NEW_ARCHITECTURE.md` da tentativa anterior (FastAPI + React + Supabase). Por decisão do Eduardo, tudo do projeto antigo foi descartado: código, histórico git, tarefas no Notion e a paleta verde. Vale só o que está neste repositório.
 
 ## Rodadas de perguntas e respostas
 
@@ -34,7 +34,7 @@ Também foi consultado no histórico git (commit `c6b7b60` e seguintes) o `docs/
 | Pra quem é o WB Delivery? | **Negócio próprio + portfólio.** Operação real; o repositório é vitrine de backend. Sem modo freelance. |
 | Qual stack substitui Sheets + Apps Script? | **Padrão do Eduardo:** FastAPI + Python 3.12 (API e bot via webhook) · React + Vite + TS + Tailwind (painel) · Supabase Postgres (RLS, Realtime, Storage, Auth) · Render + Cloudflare Pages. |
 | O hodômetro GPS entra? | **Sim, como submódulo da Frota.** Documentado agora, implementado depois do MVP. |
-| Onde nasce o projeto? | **Nesta pasta** (`WB Delivery - Copia`), mantendo o histórico git. |
+| Onde nasce o projeto? | **Nesta pasta** (`WB Delivery - Copia`). Depois o Eduardo pediu para descartar o histórico do código antigo: o repositório começa no commit de documentação. |
 
 ### Rodada 2 — Usuários e funcionalidades
 | Pergunta | Resposta |

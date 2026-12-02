@@ -18,6 +18,6 @@
 
 **Problemas:**
 - Token real do bot encontrado em texto puro no docx legado. Precisa ser revogado.
-- O código da tentativa anterior (FastAPI/React) foi apagado neste recomeço; continua no histórico git.
+- O código da tentativa anterior (FastAPI/React) foi descartado junto com o histórico git (o repositório começa no commit de documentação). Tarefas antigas do Notion foram arquivadas.
 
 **Próximo passo:** revogar o token e começar a Fase 1 → instalar `just` e fazer o scaffold do `backend/` com `uv`.

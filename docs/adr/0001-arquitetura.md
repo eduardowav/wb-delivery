@@ -4,7 +4,7 @@
 - **Data:** 2026-12-02
 
 ## Contexto
-O WB Delivery tem 26 tabelas de negócio, 8 perfis com permissões por tabela e campo, 23 regras de negócio (várias atômicas e envolvendo dinheiro: RN10, RN11.1, RN13, RN14, RN15), duas máquinas de estado com log imutável e um algoritmo PEPS sujeito a concorrência. A versão Apps Script concentrava a lógica em módulos `mod_*.gs` sobre planilhas, com "transações simuladas". A tentativa anterior em FastAPI (git `c6b7b60`) organizou por camada técnica (`endpoints/`, `services/`), com a regra espalhada em RPCs. O projeto também é peça de portfólio para vaga de backend Python.
+O WB Delivery tem 26 tabelas de negócio, 8 perfis com permissões por tabela e campo, 23 regras de negócio (várias atômicas e envolvendo dinheiro: RN10, RN11.1, RN13, RN14, RN15), duas máquinas de estado com log imutável e um algoritmo PEPS sujeito a concorrência. A versão Apps Script concentrava a lógica em módulos `mod_*.gs` sobre planilhas, com "transações simuladas". A tentativa anterior em FastAPI (já descartada) organizou por camada técnica (`endpoints/`, `services/`), com a regra espalhada em RPCs. O projeto também é peça de portfólio para vaga de backend Python.
 
 ## Decisão
 **Nível 3: Clean Architecture dentro de cada bounded context, em um monólito modular.** São 10 contextos (`access`, `customers`, `catalog`, `inventory`, `production`, `orders`, `delivery`, `finance`, `fleet`, `settings`), cada um com `domain/ application/ infrastructure/ api/`, um `shared_kernel` e uma camada `platform` de infraestrutura comum. O bot do Telegram e a API REST são duas portas de entrada para os mesmos casos de uso.
