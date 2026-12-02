@@ -8,7 +8,7 @@ O texto das regras segue a documentação v1.1, ajustado às [decisões de conso
 
 ### RN01 — Unicidade e algoritmo de documentos
 `cpf_colaborador`, `clientes.cpf_cnpj` e `fornecedores.cpf_cnpj` são UNIQUE. Antes de gravar, o sistema valida o dígito verificador de CPF (11) ou CNPJ (14). Duplicado ou inválido é rejeitado com mensagem clara.
-- **Domínio:** value objects `Cpf`, `Cnpj`, `TaxId` (`shared_kernel`).
+- **Domínio:** value objects `Cpf`, `Cnpj`, `TaxId` (`shared_kernel`). O `Cnpj` aceita também o **CNPJ alfanumérico** da Receita Federal (em vigor desde jul/2026: 12 caracteres `[0-9A-Z]` + 2 DVs numéricos), que cabe no mesmo `varchar(14)`.
 - **Banco:** UNIQUE + CHECK de tamanho e só dígitos.
 
 ### RN02 — Sanitização e formatos

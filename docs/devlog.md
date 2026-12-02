@@ -1,5 +1,22 @@
 # Devlog — WB Delivery
 
+## 2026-12-02 (tarde) — Fase 1 começou: scaffold + núcleo
+**Feito:**
+- `just` instalado; `justfile` com dev/api/test/lint/fmt/check.
+- Backend (`uv`): FastAPI com `/health`, config por env, Unit of Work async; ruff + ty + pytest.
+- `shared_kernel` com TDD: Money/Quantity/UnitCost (Decimal, RN18), CPF/CNPJ (incl. alfanumérico), telefone com DDI 55 (D31), e-mail, placa, endereço, GeoPoint/Haversine, CSP, máquina de estados declarativa. **80 testes** (5 de integração).
+- Frontend: Vite 8 + React 19 + Tailwind 4 com os tokens do DESIGN.md, formatadores BR e página de status chamando a API (conferida no navegador).
+- CI no GitHub (gitleaks + backend com Postgres + frontend) verde; Dependabot ativo.
+- PostgreSQL 17 local para testes de integração.
+
+**Decisões:**
+- Smart App Control bloqueia vários binários: ferramentas Python via `python -m`; `ty` no lugar do mypy; teste AST no lugar do import-linter; lint do front = `tsc` + Prettier (ESLint espera suporte a TS 7).
+- Banco: Postgres local para testes + Supabase `wb-teste` na nuvem para rodar o app.
+
+**Problemas:** Supabase CLI e Docker indisponíveis nesta máquina.
+
+**Próximo passo:** criar o projeto Supabase `wb-teste` e a migration 0001 (enums, configurações, colaboradores, log_sistema, RLS, trigger append-only).
+
 ## 2026-12-02 — Kickoff do recomeço (só documentação)
 **Feito:**
 - Li toda a especificação original (doc v1.1, 228 p.; Mapa v1.2, 38 p.; 2 docx do bot; protótipo do hodômetro com 5 planilhas).

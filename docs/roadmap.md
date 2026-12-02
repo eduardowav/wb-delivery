@@ -16,13 +16,14 @@ Tarefas pequenas (1–2h). Toda tela segue: `/impeccable shape` → `craft` → 
 - [x] `backend/` com `uv`: FastAPI, pydantic-settings, SQLAlchemy Core + asyncpg, aiogram, pytest, ruff, **ty** (no lugar do mypy) e teste AST da regra de dependência (no lugar do import-linter)
 - [x] `frontend/` com Vite 8 + React 19 + TS + Tailwind 4 + React Router + TanStack Query + supabase-js + motion; Vitest + Prettier
 - [x] Tokens de design em `frontend/src/design/tokens.css` ligados ao Tailwind (`@theme`), claro/escuro e reduced-motion; formatadores BR (`lib/format.ts`) com testes
-- [ ] Banco de desenvolvimento (Supabase CLI local está bloqueado: sem Docker e CLI barrado pelo Smart App Control — ver pendências); `backend/.env.example` comentado ✅
+- [x] Banco de testes: PostgreSQL 17 local (`wb_test`, URL em `backend/.env.test`, fora do git) + serviço Postgres no CI
+- [ ] Projeto Supabase **`wb-teste`** na nuvem (Auth/Realtime/Storage + migrations pelo MCP) — decidido em 2026-12-02
 - [x] `GET /health` + página inicial do painel chamando o health (esqueleto que anda, conferido no navegador)
 - [x] CI GitHub Actions (gitleaks + backend + frontend) + Dependabot (uv, npm, actions)
 ### Núcleo
-- [ ] `shared_kernel`: Money, Quantity, UnitCost, Phone, Email, Cpf, Cnpj, TaxId, Plate, Address, GeoPoint (Haversine) — com testes
-- [ ] `StateMachine` genérica + porta `StateHistory` (RN-HE04…08) — com testes
-- [ ] `platform/db`: Unit of Work async + repositório base; teste de integração com rollback
+- [x] `shared_kernel`: Money, Quantity, UnitCost, Phone, Email, Cpf, Cnpj (inclui o **CNPJ alfanumérico** da Receita, jul/2026), TaxId, Plate, Address, GeoPoint (Haversine), DeliveryCode (CSP) — 75 testes
+- [x] `StateMachine` genérica declarativa (RN-HE04…06, coringa "qualquer não final", loop só declarado) + `minutes_between` (RN-HE08). Porta `StateHistory` entra com a migration de `historico_estados`
+- [x] `platform/db`: Unit of Work async; testes de integração (commit, rollback, erro no meio) contra **PostgreSQL 17 local** e Postgres no CI
 - [ ] Migration 0001: enums + `configuracoes_sistema` + `colaboradores` + `log_sistema` + RLS + trigger append-only
 - [ ] Auth: validar JWT do Supabase, custom access token hook (perfil, `web_panel`), `Actor` + `Policy`
 - [ ] `wb bootstrap-master` (US-01)
@@ -103,7 +104,7 @@ Ver [pos-mvp.md](pos-mvp.md).
 - **Token do bot exposto** no docx legado: revogar antes de qualquer deploy.
 - Termos da Geoapify sobre armazenamento (ADR 0004).
 - **Smart App Control do Windows** bloqueia binários sem reputação: `pre-commit.exe`, launchers `.exe` do venv (`pytest.exe`, `mypy.exe`), mypy compilado, grimp (import-linter), oxlint nativo e o CLI do Supabase. Contornos aplicados: ferramentas como `python -m ...`, `ty` no lugar do mypy, teste AST no lugar do import-linter, lint do front = `tsc` + Prettier. **ESLint** fica para quando o typescript-eslint suportar TypeScript 7.
-- **Banco local:** sem Docker e com o CLI do Supabase bloqueado, não há Supabase local. Decidir: projeto Supabase `wb-teste` na nuvem (migrations pelo MCP) e/ou PostgreSQL instalado no Windows para os testes de integração.
+- **Banco local (resolvido 2026-12-02):** PostgreSQL 17 instalado no Windows para os testes de integração; app roda contra o projeto Supabase `wb-teste` na nuvem.
 - `pre-commit install` falhou: o Controle de Aplicativos do Windows bloqueou o `pre-commit.exe`. Alternativas: `uv tool install pre-commit` (dá o mesmo bloqueio?), liberar o executável, ou depender do gitleaks no CI. O `gitleaks` (winget) funciona: o histórico git e os arquivos atuais foram escaneados sem vazamentos em 2026-12-02.
 - Logo da marca WB Delivery: não existe ainda (DESIGN.md usa um wordmark provisório).
 - Definir o domínio (`wbdelivery.com.br`?) e criar o bot de produção (o @wbdeliverytest_bot é o de teste).
